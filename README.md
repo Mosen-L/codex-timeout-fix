@@ -1,94 +1,86 @@
 # Codex Timeout Fix
 
-Codex Timeout Fix is a Windows-only, evidence-first Codex plugin for diagnosing and safely repairing repeated reconnect loops after switching projects or tasks.
+一个仅面向 Windows 的 Codex 插件，用于诊断耗时很长的重复重连，并安全修复与代理有关的传输超时。
 
-It focuses on a specific failure pattern:
+*A Windows-only Codex plugin for diagnosing slow reconnect loops and repairing proxy-related transport timeouts safely.*
 
-- Codex model WebSocket connections time out or repeatedly retry;
-- the app falls back to HTTP or reports Windows socket error 10060;
-- direct connectivity fails while an approved Windows proxy works; and
-- the Codex process is not inheriting consistent `HTTP_PROXY` and `HTTPS_PROXY` user variables.
+## 主要功能 / What it does
 
-The plugin does not assume every reconnect has the same cause. It stops when the evidence points to authentication, service availability, DNS, TLS interception, a closed proxy listener, enterprise policy, or a generally broken network path.
+- 首先通过只读检查诊断反复出现的 `正在重新连接 2/5...`。<br>
+  *Diagnoses repeated `Reconnecting 2/5...` loops with read-only checks first.*
+- 对比直连与用户认可的代理连接，避免仅凭现象猜测。<br>
+  *Compares direct and approved-proxy connectivity instead of guessing.*
+- 只汇总 Codex 日志中的事件数量和耗时，不输出原始日志或敏感信息。<br>
+  *Inspects recent Codex logs as aggregate counts and timings—never raw secrets.*
+- 应用修复前先展示预览，并要求用户明确批准。<br>
+  *Previews any proposed repair and requires explicit approval before writing.*
+- 使用 Windows 数据保护 API（Windows Data Protection API, DPAPI）保护备份，并支持回滚。<br>
+  *Protects backups with Windows DPAPI and supports rollback.*
 
-## Safety model
+插件只会调整当前用户的 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY`。它不会修改 Windows 系统代理、域名系统（Domain Name System, DNS）、防火墙、证书或代理软件设置。
 
-- Diagnosis is read-only by default.
-- Repair requires an explicit preview followed by user approval.
-- Only current-user `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` values can be changed.
-- Existing `NO_PROXY` entries are preserved.
-- Previous values are backed up with Windows DPAPI protection before any write.
-- Rollback is built in.
-- Log inspection returns only counts and timestamps; it never prints raw log rows, cookies, headers, response bodies, access tokens, or JWTs.
-- The plugin does not modify the Windows system proxy, machine-level variables, DNS, firewall, certificates, or proxy application settings.
+*The plugin changes only current-user `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` values. It does not modify the Windows system proxy, DNS, firewall, certificates, or proxy application settings.*
 
-## Install from GitHub
+## 安装 / Install
 
-Add this repository as a plugin marketplace and install the plugin:
+添加此仓库作为插件市场，然后安装插件：
+
+*Add this repository as a plugin marketplace, then install the plugin:*
 
 ```text
 codex plugin marketplace add Mosen-L/codex-timeout-fix
 codex plugin add codex-timeout-fix@codex-timeout-fix
 ```
 
-Restart the ChatGPT desktop app or Codex after installation if the plugin does not appear immediately.
+如果插件没有立即出现，请重启 Codex 或 ChatGPT 桌面应用。
 
-## Use
+*Restart Codex or the ChatGPT desktop app if the plugin does not appear immediately.*
 
-Ask Codex:
+## 使用 / Use
+
+向 Codex 发送：
+
+```text
+使用 $fix-codex-windows-reconnect 诊断 Windows 上反复发生的重连。先执行只读检查，未经我批准不要修改任何设置。
+```
+
+*Ask Codex:*
 
 ```text
 Use $fix-codex-windows-reconnect to diagnose repeated reconnects on Windows. Start with read-only checks and do not change settings without my approval.
 ```
 
-Useful variants:
+也可以要求它只检查近期日志、仅预览修复方案，或从受保护的备份中回滚。
 
-- “Check whether my Windows proxy is causing Codex WebSocket timeouts.”
-- “Inspect only the last 15 minutes of reconnect evidence.”
-- “Preview the proposed proxy repair without applying it.”
-- “Roll back the previous repair from its protected backup.”
+*You can also request a recent-log-only diagnosis, a repair preview, or rollback from the protected backup.*
 
-## Requirements
+## 环境要求 / Requirements
 
-- Windows 10 or Windows 11
-- Codex or the ChatGPT desktop app with Codex
-- PowerShell 5.1 or newer
-- Python 3.10 or newer for aggregated SQLite log inspection
-- `curl.exe` for the direct/proxy reachability comparison
+- Windows 10 或 Windows 11<br>
+  *Windows 10 or Windows 11*
+- Codex，或带有 Codex 的 ChatGPT 桌面应用<br>
+  *Codex or the ChatGPT desktop app with Codex*
+- PowerShell 5.1 或更高版本<br>
+  *PowerShell 5.1+*
+- Python 3.10 或更高版本，用于汇总检查 SQLite 日志<br>
+  *Python 3.10+ for aggregated SQLite log inspection*
+- `curl.exe`，用于对比直连与代理连接<br>
+  *`curl.exe` for direct/proxy reachability tests*
 
-## Repository layout
+## 适用范围 / Scope
 
-```text
-.agents/plugins/marketplace.json
-plugins/codex-timeout-fix/
-  .codex-plugin/plugin.json
-  assets/
-  skills/fix-codex-windows-reconnect/
-docs/
-submission/
-tools/
-```
+这是一个以证据为基础的修复流程，并非通用超时修复工具。当证据指向身份验证、服务可用性、DNS、传输层安全协议（Transport Layer Security, TLS）拦截、代理端口未监听、企业策略或整体网络故障时，它会停止自动修复并说明原因。
 
-The public plugin name is **Codex Timeout Fix**. The narrower technical skill ID remains `fix-codex-windows-reconnect` so Codex does not trigger it for unrelated API, build, or application timeouts.
+*This is an evidence-driven repair workflow, not a universal timeout fix. It stops when evidence points to authentication, service availability, DNS, TLS interception, a closed proxy listener, enterprise policy, or a generally broken network path.*
 
-## Documentation
+## 文档 / Documentation
 
-- [Chinese diagnostic and repair procedure](docs/Codex-Windows-重连诊断与修复流程.md)
-- [Privacy](PRIVACY.md)
-- [Terms](TERMS.md)
-- [Support and safe bug reports](SUPPORT.md)
+- [中文诊断与修复流程 / Chinese diagnostic and repair procedure](docs/Codex-Windows-重连诊断与修复流程.md)
+- [隐私说明 / Privacy](PRIVACY.md) · [使用条款 / Terms](TERMS.md) · [支持 / Support](SUPPORT.md)
+- [OpenAI Codex 出站代理解析源码 / Outbound proxy resolver](https://github.com/openai/codex/blob/main/codex-rs/http-client/src/outbound_proxy.rs)
 
-## Current evidence basis
+## 许可证 / License
 
-The workflow is based on current OpenAI Codex proxy-routing source behavior and a reproduced Windows case where direct access timed out while an approved local proxy completed the same endpoint probe quickly. The plugin deliberately rechecks the local environment instead of treating that case as universal.
+[MIT](LICENSE)。这是独立的社区项目，与 OpenAI 无隶属关系，也未获得 OpenAI 官方背书。
 
-Related public sources:
-
-- [OpenAI Codex outbound proxy resolver](https://github.com/openai/codex/blob/main/codex-rs/http-client/src/outbound_proxy.rs)
-- [OpenAI Codex issue #29958](https://github.com/openai/codex/issues/29958)
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-This is an independent community project and is not affiliated with or endorsed by OpenAI.
+*[MIT](LICENSE). Independent community project; not affiliated with or endorsed by OpenAI.*
