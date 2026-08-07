@@ -1,0 +1,20 @@
+{
+  "name": "codex-timeout-fix",
+  "interface": {
+    "displayName": "Codex Timeout Fix"
+  },
+  "plugins": [
+    {
+      "name": "codex-timeout-fix",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-timeout-fix"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

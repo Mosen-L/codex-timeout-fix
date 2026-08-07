@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Codex Timeout Fix icon</title>
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M18 24a18 18 0 0 1 29-5" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/>
+  <path d="m44 12 5 8-9 1" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 40a18 18 0 0 1-29 5" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round"/>
+  <path d="m20 52-5-8 9-1" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="9" fill="#f59e0b"/>
+  <path d="M32 27v6l4 2" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

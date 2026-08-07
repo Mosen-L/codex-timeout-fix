@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Timeout Fix"
+  short_description: "Safely diagnose and fix Codex reconnect loops on Windows."
+  default_prompt: "Use $fix-codex-windows-reconnect to diagnose and safely repair repeated Codex reconnects on Windows."

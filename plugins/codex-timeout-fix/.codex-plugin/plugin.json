@@ -1,0 +1,43 @@
+{
+  "name": "codex-timeout-fix",
+  "version": "0.1.0",
+  "description": "Safely diagnose and repair repeated Codex reconnects on Windows.",
+  "author": {
+    "name": "Mosen-L",
+    "url": "https://github.com/Mosen-L"
+  },
+  "homepage": "https://github.com/Mosen-L/codex-timeout-fix",
+  "repository": "https://github.com/Mosen-L/codex-timeout-fix",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "windows",
+    "websocket",
+    "reconnect",
+    "proxy",
+    "timeout"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Timeout Fix",
+    "shortDescription": "Safely diagnose and fix Codex reconnect loops on Windows.",
+    "longDescription": "Evidence-first Windows diagnostics for repeated Codex reconnects, WebSocket timeouts, HTTP fallback, and proxy-routing mismatches. Changes are previewed, user-scoped, backed up, and reversible.",
+    "developerName": "Mosen-L",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Mosen-L/codex-timeout-fix",
+    "privacyPolicyURL": "https://github.com/Mosen-L/codex-timeout-fix/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/Mosen-L/codex-timeout-fix/blob/main/TERMS.md",
+    "defaultPrompt": [
+      "Diagnose repeated Codex reconnects on Windows without changing settings.",
+      "Check whether my Windows proxy is causing Codex WebSocket timeouts.",
+      "Preview a reversible fix for Codex reconnect loops on Windows."
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.svg"
+  }
+}
